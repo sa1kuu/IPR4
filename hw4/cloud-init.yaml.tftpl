@@ -1,0 +1,36 @@
+#cloud-config
+users:
+  - name: student
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ${jsonencode(public_key)}
+%{ if name != "probe" }
+write_files:
+  - path: /srv/hw4/index.html
+    permissions: '0644'
+    content: |
+      Hello from ${name}
+  - path: /srv/hw4/healthz
+    permissions: '0644'
+    content: |
+      ok
+  - path: /etc/systemd/system/hw4-web.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=HW4 HTTP service
+      After=network.target
+
+      [Service]
+      User=nobody
+      ExecStart=/usr/bin/python3 -m http.server 8080 --bind 0.0.0.0 --directory /srv/hw4
+      Restart=on-failure
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, hw4-web.service]
+%{ endif }

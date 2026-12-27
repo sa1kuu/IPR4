@@ -1,0 +1,353 @@
+{
+  "captured_at": "2026-12-13T17:52:05+00:00",
+  "network": {
+    "id": "enpjs2bep02em0tvv7fb",
+    "folder_id": "b1g87cvlv6q7b1d097i9",
+    "created_at": "2026-12-13T17:32:55Z",
+    "name": "hw4-network",
+    "default_security_group_id": "enpmoltppp2slrr88uel"
+  },
+  "subnets": [
+    {
+      "id": "e9b6o3hfnal29d47rl7c",
+      "folder_id": "b1g87cvlv6q7b1d097i9",
+      "created_at": "2026-12-13T17:32:57Z",
+      "name": "hw4-subnet",
+      "network_id": "enpjs2bep02em0tvv7fb",
+      "zone_id": "ru-central1-a",
+      "v4_cidr_blocks": [
+        "10.44.0.0/24"
+      ]
+    },
+    {
+      "id": "fl8a8nd6hp61k4u2d90a",
+      "folder_id": "b1g87cvlv6q7b1d097i9",
+      "created_at": "2026-12-13T17:37:19Z",
+      "name": "hw4-subnet-d",
+      "network_id": "enpjs2bep02em0tvv7fb",
+      "zone_id": "ru-central1-d",
+      "v4_cidr_blocks": [
+        "10.44.1.0/24"
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "name": "hw4-vm-1",
+      "id": "fhm800sl93vp1bvcqtcv",
+      "status": "RUNNING",
+      "zone_id": "ru-central1-a",
+      "network_interfaces": [
+        {
+          "index": "0",
+          "mac_address": "d0:0d:80:03:95:48",
+          "subnet_id": "e9b6o3hfnal29d47rl7c",
+          "primary_v4_address": {
+            "address": "10.44.0.10"
+          },
+          "security_group_ids": [
+            "enpg0iref30p1mj380j2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hw4-vm-2",
+      "id": "fv4fccdj94jdm6h4s5he",
+      "status": "RUNNING",
+      "zone_id": "ru-central1-d",
+      "network_interfaces": [
+        {
+          "index": "0",
+          "mac_address": "d0:0d:f6:31:b3:49",
+          "subnet_id": "fl8a8nd6hp61k4u2d90a",
+          "primary_v4_address": {
+            "address": "10.44.1.34"
+          },
+          "security_group_ids": [
+            "enpg0iref30p1mj380j2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hw4-probe",
+      "id": "fhm9sr72vksovfma43j0",
+      "status": "RUNNING",
+      "zone_id": "ru-central1-a",
+      "network_interfaces": [
+        {
+          "index": "0",
+          "mac_address": "d0:0d:9e:6c:e2:fd",
+          "subnet_id": "e9b6o3hfnal29d47rl7c",
+          "primary_v4_address": {
+            "address": "10.44.0.13",
+            "one_to_one_nat": {
+              "address": "51.250.79.239",
+              "ip_version": "IPV4"
+            }
+          },
+          "security_group_ids": [
+            "enp7edf0eu6u7uuqllf3"
+          ]
+        }
+      ]
+    }
+  ],
+  "security_groups": [
+    {
+      "id": "enpg0iref30p1mj380j2",
+      "folder_id": "b1g87cvlv6q7b1d097i9",
+      "created_at": "2026-12-13T17:33:01Z",
+      "name": "hw4-backend-sg",
+      "network_id": "enpjs2bep02em0tvv7fb",
+      "status": "ACTIVE",
+      "rules": [
+        {
+          "id": "enpgtqfkcrapg1sef9ld",
+          "direction": "INGRESS",
+          "ports": {
+            "from_port": "8080",
+            "to_port": "8080"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "security_group_id": "enpsken3aqf2l2dmse2q"
+        },
+        {
+          "id": "enp7fa1fnmbmnoma32sq",
+          "direction": "INGRESS",
+          "ports": {
+            "from_port": "22",
+            "to_port": "22"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "security_group_id": "enp7edf0eu6u7uuqllf3"
+        }
+      ]
+    },
+    {
+      "id": "enpsken3aqf2l2dmse2q",
+      "folder_id": "b1g87cvlv6q7b1d097i9",
+      "created_at": "2026-12-13T17:32:58Z",
+      "name": "hw4-alb-sg",
+      "network_id": "enpjs2bep02em0tvv7fb",
+      "status": "ACTIVE",
+      "rules": [
+        {
+          "id": "enpoblh6q21uuiqi2ekd",
+          "description": "Requests and HTTP health checks to backends",
+          "direction": "EGRESS",
+          "ports": {
+            "from_port": "8080",
+            "to_port": "8080"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "cidr_blocks": {
+            "v4_cidr_blocks": [
+              "10.44.0.0/24",
+              "10.44.1.0/24"
+            ]
+          }
+        },
+        {
+          "id": "enpl3jeebcmbrmag0o46",
+          "description": "Platform checks of ALB nodes",
+          "direction": "INGRESS",
+          "ports": {
+            "from_port": "30080",
+            "to_port": "30080"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "predefined_target": "loadbalancer_healthchecks"
+        },
+        {
+          "id": "enpsbbu8ahikuln20upi",
+          "description": "Public HTTP",
+          "direction": "INGRESS",
+          "ports": {
+            "from_port": "80",
+            "to_port": "80"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "cidr_blocks": {
+            "v4_cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enp7edf0eu6u7uuqllf3",
+      "folder_id": "b1g87cvlv6q7b1d097i9",
+      "created_at": "2026-12-13T17:32:59Z",
+      "name": "hw4-probe-sg",
+      "network_id": "enpjs2bep02em0tvv7fb",
+      "status": "ACTIVE",
+      "rules": [
+        {
+          "id": "enp6vpoa04s8bgi87h63",
+          "description": "SSH to backends",
+          "direction": "EGRESS",
+          "ports": {
+            "from_port": "22",
+            "to_port": "22"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "cidr_blocks": {
+            "v4_cidr_blocks": [
+              "10.44.0.0/24",
+              "10.44.1.0/24"
+            ]
+          }
+        },
+        {
+          "id": "enpe24s7ovu4oj6rjs5k",
+          "description": "Permit the direct test on the sending side",
+          "direction": "EGRESS",
+          "ports": {
+            "from_port": "8080",
+            "to_port": "8080"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "cidr_blocks": {
+            "v4_cidr_blocks": [
+              "10.44.0.0/24",
+              "10.44.1.0/24"
+            ]
+          }
+        },
+        {
+          "id": "enps4pv5cjpchmnnbu8c",
+          "direction": "INGRESS",
+          "ports": {
+            "from_port": "22",
+            "to_port": "22"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "cidr_blocks": {
+            "v4_cidr_blocks": [
+              "203.0.113.42/32"
+            ]
+          }
+        },
+        {
+          "id": "enpvlmpsvmhsbo6m79i1",
+          "description": "HW4 verification via public ALB",
+          "direction": "EGRESS",
+          "ports": {
+            "from_port": "80",
+            "to_port": "80"
+          },
+          "protocol_name": "TCP",
+          "protocol_number": "6",
+          "cidr_blocks": {
+            "v4_cidr_blocks": [
+              "89.169.142.188/32"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "balancer": {
+    "id": "ds7pnti3mhrnhsp96tf6",
+    "name": "hw4-alb",
+    "folder_id": "b1g87cvlv6q7b1d097i9",
+    "status": "ACTIVE",
+    "listeners": [
+      {
+        "name": "http",
+        "endpoints": [
+          {
+            "addresses": [
+              {
+                "external_ipv4_address": {
+                  "address": "89.169.142.188"
+                }
+              }
+            ],
+            "ports": [
+              "80"
+            ]
+          }
+        ],
+        "http": {
+          "handler": {
+            "http_router_id": "ds7ev4ecjkq2jvn6085c"
+          }
+        }
+      }
+    ],
+    "allocation_policy": {
+      "locations": [
+        {
+          "zone_id": "ru-central1-a",
+          "subnet_id": "e9b6o3hfnal29d47rl7c"
+        }
+      ]
+    },
+    "network_id": "enpjs2bep02em0tvv7fb",
+    "security_group_ids": [
+      "enpsken3aqf2l2dmse2q"
+    ],
+    "created_at": "2026-12-13T17:38:06.827145137Z"
+  },
+  "backend_group": {
+    "id": "ds7p1q4nt3cler6vjfrl",
+    "name": "hw4-backends",
+    "folder_id": "b1g87cvlv6q7b1d097i9",
+    "http": {
+      "backends": [
+        {
+          "name": "http",
+          "backend_weight": "1",
+          "load_balancing_config": {},
+          "port": "8080",
+          "target_groups": {
+            "target_group_ids": [
+              "ds79fm7nlo9kmd82pghd"
+            ]
+          },
+          "healthchecks": [
+            {
+              "timeout": "2s",
+              "interval": "5s",
+              "healthy_threshold": "2",
+              "unhealthy_threshold": "2",
+              "healthcheck_port": "8080",
+              "http": {
+                "path": "/healthz"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "created_at": "2026-12-13T17:38:03.106344896Z"
+  },
+  "target_group": {
+    "id": "ds79fm7nlo9kmd82pghd",
+    "name": "hw4-targets",
+    "folder_id": "b1g87cvlv6q7b1d097i9",
+    "targets": [
+      {
+        "ip_address": "10.44.0.10",
+        "subnet_id": "e9b6o3hfnal29d47rl7c"
+      },
+      {
+        "ip_address": "10.44.1.34",
+        "subnet_id": "fl8a8nd6hp61k4u2d90a"
+      }
+    ],
+    "created_at": "2026-12-13T17:38:02.747507586Z"
+  }
+}
